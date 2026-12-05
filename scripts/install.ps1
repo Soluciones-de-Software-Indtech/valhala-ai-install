@@ -1428,7 +1428,7 @@ function Invoke-SourceCompletion([bool]$Desktop) {
         Pop-Location
     }
     if ($code) { Fail "app products or command publication failed (exit $code)" products_build_failed }
-    Write-Ok "app products and hermes command ready"
+    Write-Ok "app products and valhala command ready"
 }
 
 function Publish-UserCommand {
@@ -1611,7 +1611,7 @@ function Stage-Complete {
         $marker | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $InstallDir ".hermes-bootstrap-complete") -Encoding UTF8
     }
     if ($Channel) { Invoke-InstalledHermes @('update', '--set-channel', $Channel) }
-    if ($commit) { Write-Ok "Valhala AI install complete (pinned $commit). Run: hermes" }
+    if ($commit) { Write-Ok "Valhala AI install complete (pinned $commit). Run: valhala" }
 }
 
 function New-DesktopShortcuts {

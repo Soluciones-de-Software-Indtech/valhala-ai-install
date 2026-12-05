@@ -1167,7 +1167,7 @@ stage_products() {
         "$boot_py" -I -B -X utf8 hermes_cli/source_completion.py "${args[@]}") \
         || fail "app products or command publication failed" products_build_failed
     wire_shell_path
-    log_success "app products and hermes command ready"
+    log_success "app products and valhala command ready"
 }
 
 stage_desktop() {
@@ -1230,7 +1230,7 @@ stage_complete() {
         "$INSTALL_DIR/.hermes/bin/hermes" update --set-channel "$CHANNEL" \
             || fail "could not save the $CHANNEL update channel" other
     fi
-    log_success "Valhala AI install complete. Run: hermes"
+    log_success "Valhala AI install complete. Run: valhala"
 }
 
 print_path_reload_hint() {
