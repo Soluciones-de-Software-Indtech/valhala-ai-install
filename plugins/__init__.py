@@ -1,0 +1,1 @@
+# Valhala AI plugins package
