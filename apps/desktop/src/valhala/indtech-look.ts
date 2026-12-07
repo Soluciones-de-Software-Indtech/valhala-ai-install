@@ -8,6 +8,11 @@
 
 import redDark from './art/indtech-red-dark.avif'
 import redLight from './art/indtech-red-light.avif'
+// Carlito: gemela libre de Calibri (SIL OFL 1.1, licencia en ./fonts/Carlito-OFL.txt), de google/fonts.
+import carlitoBold from './fonts/Carlito-Bold.ttf'
+import carlitoBoldItalic from './fonts/Carlito-BoldItalic.ttf'
+import carlitoItalic from './fonts/Carlito-Italic.ttf'
+import carlitoRegular from './fonts/Carlito-Regular.ttf'
 
 /** El fondo con que arranca un perfil nuevo: la red de nodos de Indtech (Nous arranca sin fondo). */
 export const DEFAULT_ARTWORK = 'ascend' as const
@@ -15,9 +20,22 @@ export const DEFAULT_ARTWORK = 'ascend' as const
 const DARK = `:root.dark[data-shell='portal']:not([data-custom-skin])`
 const LIGHT = `:root[data-shell='portal']:not(.dark):not([data-custom-skin])`
 
+const carlito = (src: string, weight: number, style: string) => `
+  @font-face {
+    font-family: 'Carlito';
+    font-style: ${style};
+    font-weight: ${weight};
+    font-display: swap;
+    src: url('${src}') format('truetype');
+  }`
+
 export const INDTECH_CSS = `
-  /* Letras: Calibri, la de la plantilla. Carlito es su gemela libre (mismas medidas). Si el equipo no
-     tiene ninguna, siguen las de la app. */
+  ${carlito(carlitoRegular, 400, 'normal')}
+  ${carlito(carlitoItalic, 400, 'italic')}
+  ${carlito(carlitoBold, 700, 'normal')}
+  ${carlito(carlitoBoldItalic, 700, 'italic')}
+  /* Letras: Calibri, la de la plantilla, si el equipo la tiene; si no, Carlito, su gemela libre (mismas
+     medidas), que va dentro de la app. */
   :root[data-shell='portal'] {
     --portal-font-display: var(--dt-font-chosen, 'Calibri'), 'Carlito', 'Mona Sans', var(--dt-font-sans);
     --portal-font-body: var(--dt-font-chosen, 'Calibri'), 'Carlito', 'Mona Sans', var(--dt-font-sans);

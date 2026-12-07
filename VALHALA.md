@@ -209,7 +209,8 @@ pizarra `#3A4A63`, azul medio `#6482AA`, azul claro `#BED2EB`, pálido `#E8EDF5`
   paneles de Nous (que mezclan negro) salgan marino.
 - Fondo: el fondo "ascend" ahora es la red de nodos (`src/valhala/art/indtech-red-*.avif`) y es el de arranque de un
   perfil nuevo. Las imágenes de cabecera de páginas (`src/assets/page-hero-*.avif`) también son la red.
-- Letra: Calibri, luego Carlito (su gemela libre), luego la de la app. Si el equipo no tiene ninguna se ve Mona Sans.
+- Letra: Calibri si el equipo la tiene; si no, Carlito (gemela libre de Calibri, SIL OFL 1.1, de google/fonts), que va
+  dentro de la app en `src/valhala/fonts/` con su licencia. Se usa en toda la app (tipografía del tema Valhala).
 - Solo se ve con el tema "Valhala" (Configuración > Apariencia). Un perfil que ya eligió otro tema (p. ej. "slate")
   u otro fondo lo conserva.
 

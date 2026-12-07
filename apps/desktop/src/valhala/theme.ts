@@ -71,6 +71,12 @@ export const valhalaPortalTheme: DesktopTheme = {
     userBubble: '#1c3463',
     userBubbleBorder: '#2c4677'
   },
+  // Letra de la plantilla de Indtech: Calibri si el equipo la tiene; si no, Carlito, que va dentro de la app
+  // (indtech-look.ts). Detrás quedan las de Nous para lo que Calibri no trae (tailandés, emojis).
+  typography: {
+    ...portalTheme.typography,
+    fontSans: `"Calibri", "Carlito", ${portalTheme.typography?.fontSans ?? 'system-ui, sans-serif'}`
+  },
   customCSS: `
     :root {
       --ui-bg-chrome: var(--theme-background-seed);
