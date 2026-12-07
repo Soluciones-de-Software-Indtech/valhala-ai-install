@@ -1,4 +1,4 @@
-// Valhala AI — tema visual por defecto.
+// Valhala AI by Indtech — tema visual por defecto.
 //
 // El shell rediseñado solo pinta el arte de fondo con el skin "portal"
 // (portal-artwork.css lo condiciona a :not([data-custom-skin])), así que
@@ -9,70 +9,78 @@
 import { portalTheme } from '@/themes/portal'
 import type { DesktopTheme } from '@/themes/types'
 
-// Paleta de la V alada: negro azulado, navy Asgard, acero y cyan de los filos.
+import { INDTECH_CSS } from './indtech-look'
+
+// Paleta de Indtech, tomada de su plantilla de presentaciones: azul marino #142850, pizarra #3a4a63,
+// azul medio #6482aa, azul claro #bed2eb, gris azulado #e8edf5 y blanco.
+const NAVY = '#142850'
+const LIGHT_BLUE = '#bed2eb'
+const PALE = '#e8edf5'
+
 export const valhalaPortalTheme: DesktopTheme = {
   ...portalTheme,
   label: 'Valhala',
-  description: 'Negro, navy y cyan de la V alada (Indtech)',
+  description: 'Azul marino, azul claro y blanco de Indtech',
   colors: {
-    background: '#f1f4f8',
-    foreground: '#0b1220',
-    card: '#fafbfd',
-    cardForeground: '#0b1220',
-    muted: '#e6ebf2',
-    mutedForeground: '#526073',
-    popover: '#fafbfd',
-    popoverForeground: '#0b1220',
-    primary: '#0e5fbf',
+    background: '#f6f8fc',
+    foreground: NAVY,
+    card: '#ffffff',
+    cardForeground: NAVY,
+    muted: PALE,
+    mutedForeground: '#4c5d7c',
+    popover: '#ffffff',
+    popoverForeground: NAVY,
+    primary: NAVY,
     primaryForeground: '#ffffff',
-    secondary: '#e3e9f1',
-    secondaryForeground: '#1c2738',
-    accent: '#e6ebf2',
-    accentForeground: '#0b1220',
-    border: '#d3dbe6',
-    input: '#bcc7d6',
-    ring: '#0e5fbf',
+    secondary: PALE,
+    secondaryForeground: NAVY,
+    accent: PALE,
+    accentForeground: NAVY,
+    border: '#d5dfec',
+    input: LIGHT_BLUE,
+    ring: '#6482aa',
     destructive: '#b3293d',
     destructiveForeground: '#ffffff',
-    sidebarBackground: '#eaeff5',
-    sidebarBorder: '#d3dbe6',
-    userBubble: '#e3e9f1',
-    userBubbleBorder: '#d3dbe6'
+    sidebarBackground: PALE,
+    sidebarBorder: '#d5dfec',
+    userBubble: PALE,
+    userBubbleBorder: LIGHT_BLUE
   },
   darkColors: {
-    background: '#05070d',
-    foreground: '#eef2f7',
-    card: '#0e1422',
-    cardForeground: '#eef2f7',
-    muted: '#141b2b',
-    mutedForeground: '#9aa6b8',
-    popover: '#0a0f1a',
-    popoverForeground: '#eef2f7',
-    primary: '#2ab6e6',
-    primaryForeground: '#04121a',
-    secondary: '#172033',
-    secondaryForeground: '#eef2f7',
-    accent: '#1a2438',
-    accentForeground: '#eef2f7',
-    border: '#1f2a3d',
-    input: '#2a3850',
-    ring: '#2ab6e6',
+    background: NAVY,
+    foreground: '#f4f7fb',
+    card: '#1a3262',
+    cardForeground: '#f4f7fb',
+    muted: '#1c3463',
+    mutedForeground: LIGHT_BLUE,
+    popover: '#172e5a',
+    popoverForeground: '#f4f7fb',
+    primary: LIGHT_BLUE,
+    primaryForeground: NAVY,
+    secondary: '#1c3463',
+    secondaryForeground: PALE,
+    accent: '#22396a',
+    accentForeground: '#ffffff',
+    border: '#2c4677',
+    input: '#3a5283',
+    ring: '#6482aa',
     destructive: '#f0949e',
-    destructiveForeground: '#0e0e10',
-    sidebarBackground: '#070a12',
-    sidebarBorder: '#121a2a',
-    userBubble: '#0f1a2e',
-    userBubbleBorder: '#1a2a44'
+    destructiveForeground: NAVY,
+    sidebarBackground: '#0f2042',
+    sidebarBorder: '#22396a',
+    userBubble: '#1c3463',
+    userBubbleBorder: '#2c4677'
   },
   customCSS: `
     :root {
       --ui-bg-chrome: var(--theme-background-seed);
       --ui-bg-elevated: var(--theme-elevated-seed);
-      --portal-skin-window: #e9eef4;
+      --portal-skin-window: #eef2f8;
     }
     :root.dark {
-      --portal-skin-window: #060912;
+      --portal-skin-window: #0f2042;
     }
+${INDTECH_CSS}
   `
 }
 

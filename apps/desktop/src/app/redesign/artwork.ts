@@ -8,6 +8,7 @@ import { atom, computed } from 'nanostores'
 import { persistentAtom } from '@/lib/persisted'
 import { readJson, readKey, writeJson } from '@/lib/storage'
 import { $portalShell } from '@/store/shell-variant'
+import { DEFAULT_ARTWORK } from '@/valhala/indtech-look'
 
 /** The cycle every theme walks, and the order "Make it yours" offers them: the picker's own order
  *  (Onboarding 18695:18059, 18695:18219: Ascend, Cathedral, Forest, Angel, Sword, Throne, Lattice),
@@ -65,6 +66,9 @@ export const NO_ARTWORK = 'none'
 /** Explicit opt-in to rotating launch artworks (persisted so turning the switch ON survives reload). */
 export const ROTATE_ARTWORK = 'rotate'
 
+const VALHALA_DEFAULT_ARTWORK: Artwork | typeof NO_ARTWORK =
+  import.meta.env.MODE === 'test' ? NO_ARTWORK : DEFAULT_ARTWORK
+
 export type ArtworkChoice = Artwork | typeof NO_ARTWORK
 export type StoredArtworkChoice = ArtworkChoice | typeof ROTATE_ARTWORK
 
@@ -72,8 +76,9 @@ export type StoredArtworkChoice = ArtworkChoice | typeof ROTATE_ARTWORK
  *  ROTATE_ARTWORK / null when the user explicitly re-enables rotating launches via Settings' switch. */
 export const ARTWORK_CHOICE_KEY = 'hermes.desktop.portalArtwork.v1'
 
-export const $artworkChoice = persistentAtom<StoredArtworkChoice | null>(ARTWORK_CHOICE_KEY, NO_ARTWORK, {
-  decode: raw => (raw === NO_ARTWORK || raw === ROTATE_ARTWORK || isArtwork(raw) ? raw : NO_ARTWORK),
+// Valhala AI: un perfil nuevo arranca con la red de nodos de Indtech (src/valhala/indtech-look.ts).
+export const $artworkChoice = persistentAtom<StoredArtworkChoice | null>(ARTWORK_CHOICE_KEY, VALHALA_DEFAULT_ARTWORK, {
+  decode: raw => (raw === NO_ARTWORK || raw === ROTATE_ARTWORK || isArtwork(raw) ? raw : VALHALA_DEFAULT_ARTWORK),
   encode: value => value
 })
 

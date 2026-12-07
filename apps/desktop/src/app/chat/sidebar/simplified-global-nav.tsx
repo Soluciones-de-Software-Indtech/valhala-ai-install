@@ -42,7 +42,7 @@ import { $sidebarOpen, setSidebarOpen, toggleSidebarOpen } from '@/store/layout'
 import { openRouteTile } from '@/store/route-tiles'
 import { $focusedSessionIsTile, $focusedStoredSessionId } from '@/store/session-focus'
 import { applySidebarNavPrefs, SIDEBAR_NAV_PREFS_AREA } from '@/store/sidebar-nav'
-import { ValhalaNavBadge } from '@/valhala/nav-badge'
+import { ValhalaNavBadge, ValhalaNavBrand } from '@/valhala/nav-badge'
 import { type ValhalaRailEntry, valhalaRailEntry, withValhalaRailItems } from '@/valhala/rail'
 
 import { useConnectionsCopy } from '../../capabilities/connectors/redesign/connections-copy'
@@ -647,7 +647,8 @@ export function SimplifiedGlobalNav({ onNavigate, footer, renderStatus }: Simpli
         <GlobalNavWingBadge />
         {!collapsed && (
           <>
-            <span className="portal-nav-brand">Hermes Agent</span>
+            {/* Valhala AI: nombre con la firma de Indtech (src/valhala/nav-badge.tsx). */}
+            <ValhalaNavBrand />
             <Tip label={t.titlebar.search}>
               <Button
                 aria-label={t.titlebar.search}

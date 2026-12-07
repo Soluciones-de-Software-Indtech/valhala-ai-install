@@ -195,6 +195,24 @@ Firma de los instaladores (pendiente de certificados de Indtech):
 - Fallas que ya estaban antes del cambio: SMS (falta `SMS_WEBHOOK_URL`), Home Assistant (`homeassistant.local`
   no resuelve) y el MCP `kali_tools` (falta `mcp.server.fastmcp` en su venv).
 
+## Fase 6 — Aspecto Indtech (7-dic-2026)
+
+Tomado de la plantilla de presentaciones de Indtech (kickoff INGECONCRETO): logo del ojo, azul marino `#142850`,
+pizarra `#3A4A63`, azul medio `#6482AA`, azul claro `#BED2EB`, pálido `#E8EDF5`, letra Calibri y la red de nodos.
+
+- Icono y logo: `apps/desktop/scripts/valhala-icons.py` recorta el ojo de `assets/brand/indtech-logo-white.png`
+  y lo pone blanco sobre un cuadro marino. Regenera todos los iconos (mac, Windows, appx, dmg, favicon y el logo
+  de la barra). Volver a correrlo si cambia el logo.
+- Barra lateral: "Valhala AI" y debajo "BY INDTECH" (`src/valhala/nav-badge.tsx`, `ValhalaNavBrand`).
+- Colores: tema `portal` (se llama "Valhala") en `src/valhala/theme.ts` y `src/valhala/indtech-look.ts`; primitivos
+  marinos en `src/app/redesign/tokens/raw.css`. En oscuro `--portal-raw-black` pasa a marino profundo para que los
+  paneles de Nous (que mezclan negro) salgan marino.
+- Fondo: el fondo "ascend" ahora es la red de nodos (`src/valhala/art/indtech-red-*.avif`) y es el de arranque de un
+  perfil nuevo. Las imágenes de cabecera de páginas (`src/assets/page-hero-*.avif`) también son la red.
+- Letra: Calibri, luego Carlito (su gemela libre), luego la de la app. Si el equipo no tiene ninguna se ve Mona Sans.
+- Solo se ve con el tema "Valhala" (Configuración > Apariencia). Un perfil que ya eligió otro tema (p. ej. "slate")
+  u otro fondo lo conserva.
+
 ## Pendiente de marca
 
 - Los enlaces de ayuda dentro de la app siguen yendo a la documentación de Hermes Agent: apuntarlos al sitio propio
