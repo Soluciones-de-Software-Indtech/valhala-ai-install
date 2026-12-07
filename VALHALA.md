@@ -182,6 +182,19 @@ Firma de los instaladores (pendiente de certificados de Indtech):
 - El texto guía del editor ("Dale una tarea a…") se marca con `brandLiveText`: la capa del DOM no toca editores.
 - Las pruebas heredadas de Nous ven la barra y los textos originales (`import.meta.env.MODE === 'test'`).
 
+## Thor corre Valhala (7-dic-2026)
+
+- `~/.hermes/hermes-agent` se pasó al repo público con el instalador:
+  `HERMES_REPO_URL=https://github.com/Soluciones-de-Software-Indtech/valhala-ai-install.git bash install.sh --non-interactive`
+  y luego `hermes gateway restart`. Datos, SOUL y configuración quedaron iguales (el instalador solo agregó los
+  plugins por defecto `qqbot` y `weixin`, sin canal configurado).
+- Respaldo previo y cómo volver: `~/Backups/hermes-thor-20261207-pre-valhala/RESTAURAR.md`.
+- Al migrar una instalación de Nous, sus etiquetas `vX.Y.Z` apuntan a commits de Nous y la versión salía como
+  `vgit.…`. Desde el 7-dic los instaladores (`install.sh` / `install.ps1`) traen las etiquetas del origen con
+  `--force` cuando el origen no es Nous. En Thor se arregló a mano.
+- Fallas que ya estaban antes del cambio: SMS (falta `SMS_WEBHOOK_URL`), Home Assistant (`homeassistant.local`
+  no resuelve) y el MCP `kali_tools` (falta `mcp.server.fastmcp` en su venv).
+
 ## Pendiente de marca
 
 - Los enlaces de ayuda dentro de la app siguen yendo a la documentación de Hermes Agent: apuntarlos al sitio propio

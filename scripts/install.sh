@@ -856,6 +856,13 @@ stage_repository() {
         else
             run_logged "Fetching origin/$BRANCH" git -C "$INSTALL_DIR" fetch origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" \
                 || fail "git fetch failed$(native_detail)" git_fetch_failed
+            # Valhala AI: a checkout that came from Nous keeps Nous's vX.Y.Z tags, which point at
+            # commits outside this history; `--version` then falls back to "vgit.<sha>". Take
+            # origin's release tags over the local ones (official Nous checkouts already match).
+            if ! is_official_repo "$(git -C "$INSTALL_DIR" config --get remote.origin.url 2>/dev/null)"; then
+                run_logged --may-fail "Refreshing release tags" \
+                    git -C "$INSTALL_DIR" fetch --force --no-tags origin "+refs/tags/v*:refs/tags/v*" || true
+            fi
         fi
         local stamp
         stamp="$(date -u +%Y%m%d-%H%M%S)"

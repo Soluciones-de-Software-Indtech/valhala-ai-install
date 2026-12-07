@@ -1184,6 +1184,13 @@ function Stage-Repository {
         } else {
             Invoke-Logged "Fetching origin/$Branch" { git -C $InstallDir fetch origin "+refs/heads/${Branch}:refs/remotes/origin/${Branch}" }
             if ($LASTEXITCODE) { Fail "git fetch failed$(Get-NativeDetail)" git_fetch_failed }
+            # Valhala AI: a checkout that came from Nous keeps Nous's vX.Y.Z tags, which point at
+            # commits outside this history; `--version` then falls back to "vgit.<sha>". Take
+            # origin's release tags over the local ones (official Nous checkouts already match).
+            $originUrl = (Invoke-Native { git -C $InstallDir config --get remote.origin.url 2>$null }) -join ''
+            if ($originUrl -notmatch '^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)nousresearch/hermes-agent(\.git)?/?$') {
+                Invoke-Logged -MayFail "Refreshing release tags" { git -C $InstallDir fetch --force --no-tags origin "+refs/tags/v*:refs/tags/v*" }
+            }
         }
         $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss')
         # Park local work BEFORE switching branches: checkout refuses a dirty
