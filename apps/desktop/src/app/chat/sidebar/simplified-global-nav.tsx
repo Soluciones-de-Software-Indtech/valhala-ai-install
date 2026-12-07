@@ -37,11 +37,13 @@ import {
 } from '@/store/global-nav'
 import { recordIaAction } from '@/store/ia-metrics'
 import type { IaAction } from '@/store/ia-metrics-contract'
+import { $inboxAvailable } from '@/store/inbox'
 import { $sidebarOpen, setSidebarOpen, toggleSidebarOpen } from '@/store/layout'
 import { openRouteTile } from '@/store/route-tiles'
 import { $focusedSessionIsTile, $focusedStoredSessionId } from '@/store/session-focus'
 import { applySidebarNavPrefs, SIDEBAR_NAV_PREFS_AREA } from '@/store/sidebar-nav'
 import { ValhalaNavBadge } from '@/valhala/nav-badge'
+import { type ValhalaRailEntry, valhalaRailEntry, withValhalaRailItems } from '@/valhala/rail'
 
 import { useConnectionsCopy } from '../../capabilities/connectors/redesign/connections-copy'
 import { $pageHasSidebar, togglePageSidebar } from '../../overlays/page-sidebar'
@@ -464,6 +466,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer, renderStatus }: Simpli
   const pluginPages = useSimplifiedPluginPages()
   const navPrefs = useContributions(SIDEBAR_NAV_PREFS_AREA)
   const routinesAlert = useRoutinesAlert()
+  const inboxAvailable = useStore($inboxAvailable)
   useIaNavigationMetrics(view)
 
   // (the session list, the profile switcher), so a nav preference never moves or hides them, just as
@@ -538,7 +541,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer, renderStatus }: Simpli
     }
   ] as const
 
-  const coreItem = ({ icon, ...item }: (typeof anchored)[number] | (typeof movable)[number]) => ({
+  const coreItem = ({ icon, ...item }: (typeof anchored)[number] | (typeof movable)[number] | ValhalaRailEntry) => ({
     ...item,
     // Figma's rail robot (906:19430) fills the glyph box on the other glyphs' pixel grid; the agent
     // tile's robot is the same drawing at three quarters, so the rail keeps its own asset.
@@ -558,7 +561,12 @@ export function SimplifiedGlobalNav({ onNavigate, footer, renderStatus }: Simpli
     ...anchored.map(coreItem),
     ...applySidebarNavPrefs(
       [
-        ...movable.map(coreItem),
+        // Valhala AI: Mensajería y Bandeja de entrada vuelven a la barra (src/valhala/rail.ts).
+        ...withValhalaRailItems<(typeof movable)[number] | ValhalaRailEntry>(
+          movable,
+          extra => valhalaRailEntry(extra, view, t.sidebar.nav),
+          inboxAvailable
+        ).map(coreItem),
         ...pluginPages.map(page => ({
           ...page,
           area: 'plugin' as const,

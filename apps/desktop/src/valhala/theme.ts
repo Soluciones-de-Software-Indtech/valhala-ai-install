@@ -79,6 +79,6 @@ export const valhalaPortalTheme: DesktopTheme = {
 /** Modo de color de un perfil nuevo: Valhala es una marca oscura. */
 export const DEFAULT_THEME_MODE = 'dark' as const
 
-/** Layout: el menú global arranca como franja de íconos (patrón Teams/Slack), así la pantalla
- *  queda en tres zonas claras —íconos, lista de chats, conversación— sin repetir "Chats". */
-export const GLOBAL_NAV_COLLAPSED_DEFAULT = true
+/** Layout: el menú global arranca abierto, con el nombre de cada opción, como el menú de la
+ *  pantalla clásica. Se recoge a íconos arrastrando su borde. */
+export const GLOBAL_NAV_COLLAPSED_DEFAULT = false

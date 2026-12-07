@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { brandText, PRODUCT_NAME } from './brand'
+import { brandLiveText, brandText, PRODUCT_NAME } from './brand'
 
 describe('Valhala brand', () => {
   it('reemplaza Hermes, Hermes Desktop y Hermes Agent', () => {
@@ -9,6 +9,15 @@ describe('Valhala brand', () => {
     expect(brandText('Hermes Agent backend')).toBe(`${PRODUCT_NAME} backend`)
     expect(brandText('Hermes’ background service')).toBe(`${PRODUCT_NAME}’s background service`)
     expect(brandText("Hermes's tools")).toBe(`${PRODUCT_NAME}'s tools`)
+  })
+
+  it('marca el texto guía del editor en la app y lo deja intacto en las pruebas heredadas', () => {
+    expect(brandLiveText('Dale una tarea a Hermes', true)).toBe('Dale una tarea a Valhala AI')
+    expect(brandLiveText('Dale una tarea a Hermes', false)).toBe('Dale una tarea a Hermes')
+  })
+
+  it('llama Valhala Market al catálogo', () => {
+    expect(brandText('Hermes Market')).toBe('Valhala Market')
   })
 
   it('deja intactos Hermes Cloud, identificadores y rutas', () => {

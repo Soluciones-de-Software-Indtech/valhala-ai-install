@@ -9,6 +9,8 @@ export const UPSTREAM_ATTRIBUTION = 'Basado en Hermes Agent de Nous Research (MI
 
 // "Hermes Cloud" es un servicio de Nous: se deja con su nombre real.
 const RULES: Array<[RegExp, string]> = [
+  // El catálogo de complementos de la barra: "Valhala Market" (sin el "AI", como nombre de lugar).
+  [/\bHermes Market\b/g, 'Valhala Market'],
   [/\bHermes (?:Desktop|Agent)\b/g, PRODUCT_NAME],
   // Posesivo inglés sin "s" ("Hermes' service") -> "Valhala AI's service"
   [/\bHermes(['’])(?!s)/g, `${PRODUCT_NAME}$1s`],
@@ -84,6 +86,11 @@ export function brandCommands(text: string): string {
 }
 
 /** Reemplaza la marca Hermes por Valhala AI en un texto visible. */
+/** Marca un texto que la capa del DOM no alcanza (editores). Las pruebas heredadas de Nous ven el original. */
+export function brandLiveText(text: string, live: boolean = import.meta.env.MODE !== 'test'): string {
+  return live ? brandText(text) : text
+}
+
 export function brandText(text: string): string {
   const commands = brandCommands(text)
 

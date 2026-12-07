@@ -173,6 +173,15 @@ Firma de los instaladores (pendiente de certificados de Indtech):
 - **Repo público**: `valhala-publish.sh` publica el árbol con `README.valhala.md` como `README.md` (el `README.md`
   de aquí es el de Nous y se deja intacto para no generar conflictos en los merges).
 
+### Barra de la pantalla nueva
+
+- Arranca abierta, con nombres (`GLOBAL_NAV_COLLAPSED_DEFAULT = false` en `src/valhala/theme.ts`).
+- **Mensajería** (tras Conexiones) y **Bandeja de entrada** (tras Biblioteca, solo si el backend la ofrece)
+  vuelven a la barra desde `src/valhala/rail.ts`; la pantalla nueva de Nous no les da botón.
+- "Hermes Market" se muestra como "Valhala Market" (`brand.ts`).
+- El texto guía del editor ("Dale una tarea a…") se marca con `brandLiveText`: la capa del DOM no toca editores.
+- Las pruebas heredadas de Nous ven la barra y los textos originales (`import.meta.env.MODE === 'test'`).
+
 ## Pendiente de marca
 
 - Los enlaces de ayuda dentro de la app siguen yendo a la documentación de Hermes Agent: apuntarlos al sitio propio

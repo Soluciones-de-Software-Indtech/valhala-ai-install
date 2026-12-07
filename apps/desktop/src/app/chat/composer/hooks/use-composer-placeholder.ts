@@ -9,6 +9,7 @@ import { resetBrowseState } from '@/store/composer-input-history'
 import { $activeGatewayProfile } from '@/store/profile'
 import { usePortalShell } from '@/store/shell-variant'
 import { $landingMoment, $starterIdeas } from '@/store/starter-ideas'
+import { brandLiveText } from '@/valhala/brand'
 
 import { pickPlaceholder } from '../composer-utils'
 
@@ -143,5 +144,6 @@ export function useComposerPlaceholder({
         : t.composer.placeholderStarting
       : (newcomerPlaceholder ?? restingPlaceholder)
 
-  return { placeholder, sessionCreated: created => (createdScopeRef.current = created) }
+  // Valhala AI: la capa de marca no toca el editor, así que el texto guía se marca aquí.
+  return { placeholder: brandLiveText(placeholder), sessionCreated: created => (createdScopeRef.current = created) }
 }
