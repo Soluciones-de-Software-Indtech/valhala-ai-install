@@ -19,9 +19,16 @@ export function ValhalaNavBadge() {
 /** "Valhala AI" con la firma "by Indtech" debajo, en versalitas espaciadas como el logo de Indtech. */
 export function ValhalaNavBrand() {
   return (
-    <span className="portal-nav-brand valhala-nav-brand">
-      <span>{PRODUCT_NAME}</span>
-      <span className="valhala-nav-by">by {COMPANY}</span>
+    // El estilo va aquí y no en el CSS del tema, para que "BY INDTECH" quede debajo con cualquier tema.
+    // El espacio entre los dos nombres es para lectores de pantalla y para copiar el texto.
+    <span className="portal-nav-brand valhala-nav-brand" style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+      <span>{PRODUCT_NAME}</span>{' '}
+      <span
+        className="valhala-nav-by"
+        style={{ fontSize: '0.5625rem', fontWeight: 600, letterSpacing: '0.18em', opacity: 0.7, textTransform: 'uppercase' }}
+      >
+        by {COMPANY}
+      </span>
     </span>
   )
 }
