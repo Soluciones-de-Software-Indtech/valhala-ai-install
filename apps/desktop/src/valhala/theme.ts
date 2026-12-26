@@ -10,6 +10,7 @@ import { portalTheme } from '@/themes/portal'
 import type { DesktopTheme } from '@/themes/types'
 
 import { INDTECH_CSS } from './indtech-look'
+import { WINTER_CSS } from './winter-look'
 
 // Paleta de Indtech, tomada de su plantilla de presentaciones: azul marino #142850, pizarra #3a4a63,
 // azul medio #6482aa, azul claro #bed2eb, gris azulado #e8edf5 y blanco.
@@ -87,6 +88,7 @@ export const valhalaPortalTheme: DesktopTheme = {
       --portal-skin-window: #0f2042;
     }
 ${INDTECH_CSS}
+${WINTER_CSS}
   `
 }
 

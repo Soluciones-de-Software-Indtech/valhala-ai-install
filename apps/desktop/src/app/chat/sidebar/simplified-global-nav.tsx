@@ -44,6 +44,7 @@ import { $focusedSessionIsTile, $focusedStoredSessionId } from '@/store/session-
 import { applySidebarNavPrefs, SIDEBAR_NAV_PREFS_AREA } from '@/store/sidebar-nav'
 import { ValhalaNavBadge, ValhalaNavBrand } from '@/valhala/nav-badge'
 import { type ValhalaRailEntry, valhalaRailEntry, withValhalaRailItems } from '@/valhala/rail'
+import { ValhalaWinter } from '@/valhala/winter'
 
 import { useConnectionsCopy } from '../../capabilities/connectors/redesign/connections-copy'
 import { $pageHasSidebar, togglePageSidebar } from '../../overlays/page-sidebar'
@@ -644,6 +645,9 @@ export function SimplifiedGlobalNav({ onNavigate, footer, renderStatus }: Simpli
       style={{ width: `${effectiveWidth}px` }}
     >
       <div className="portal-nav-header" data-slot="global-nav-header">
+        {/* Valhala AI: nieve y muñeco de diciembre (src/valhala/winter.tsx). Se cuelga de
+            document.body con un portal, así que da igual desde dónde se monte. */}
+        <ValhalaWinter />
         <GlobalNavWingBadge />
         {!collapsed && (
           <>

@@ -214,6 +214,25 @@ pizarra `#3A4A63`, azul medio `#6482AA`, azul claro `#BED2EB`, pálido `#E8EDF5`
 - Solo se ve con el tema "Valhala" (Configuración > Apariencia). Un perfil que ya eligió otro tema (p. ej. "slate")
   u otro fondo lo conserva.
 
+## Fase 7 — Adorno de temporada (26-dic-2026)
+
+Nieve cayendo y un muñeco de nieve con los colores de la plantilla, del 1 de diciembre al 6 de enero. El resto del
+año el componente devuelve `null` y no pinta nada.
+
+- `src/valhala/winter.tsx`: el muñeco en SVG y las tres capas de nieve. Se cuelga de `document.body` con un portal,
+  así que queda fijo sobre toda la ventana sin importar desde dónde se monte, y con `pointer-events: none` nunca
+  estorba un clic. `isWinterSeason()` manda; `localStorage` `valhala:winter` = `on`/`off` la fuerza a mano.
+- `src/valhala/winter-look.ts`: el CSS. Los copos no son elementos: cada capa es un solo div cuyo fondo repite un
+  mosaico de 440 px con manchas redondas, y caer es moverlo 440 px (justo un mosaico), así que el bucle cierra sin
+  salto. Son 3 divs animados, no cientos de nodos, y solo se anima `transform`, que resuelve la tarjeta gráfica.
+  Las posiciones salen de un azar con semilla fija, para que cada compilación dé lo mismo.
+- En modo claro los copos pasan a azul marino tenue: blancos sobre el fondo pálido no se verían.
+- Con «reducir movimiento» del sistema la nieve se va del todo y el muñeco se queda quieto.
+- `z-index: 45`, debajo de los diálogos (z-50), para no tapar una ventana emergente.
+- En las pruebas (`import.meta.env.MODE === 'test'`) nunca se pinta, para no alterar las capturas heredadas de Nous.
+- Se monta desde `simplified-global-nav.tsx`, fuera del bloque del menú recogido, para que siga cayendo con el menú
+  en íconos.
+
 ## Pendiente de marca
 
 - Los enlaces de ayuda dentro de la app siguen yendo a la documentación de Hermes Agent: apuntarlos al sitio propio
