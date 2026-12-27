@@ -44,9 +44,21 @@ export const WINTER_CSS = `
     /* Copos blancos sobre el azul oscuro; en modo claro, azul marino tenue, que sobre el fondo
        pálido de la plantilla sí se ve. */
     --valhala-snow-rgb: 255, 255, 255;
+    /* El suelo va aparte de los copos: en modo claro no puede ser azul marino (se vería como una
+       mancha de tinta), sino un azul pálido que sí lee como nieve sobre el fondo de la plantilla. */
+    --valhala-floor-rgb: 255, 255, 255;
+    --valhala-floor-back-top: 0.16;
+    --valhala-floor-back-bottom: 0.04;
+    --valhala-floor-front-top: 0.42;
+    --valhala-floor-front-bottom: 0.1;
   }
   :root:not(.dark) .valhala-winter {
     --valhala-snow-rgb: 24, 48, 92;
+    --valhala-floor-rgb: 150, 178, 216;
+    --valhala-floor-back-top: 0.38;
+    --valhala-floor-back-bottom: 0.1;
+    --valhala-floor-front-top: 0.7;
+    --valhala-floor-front-bottom: 0.2;
   }
 
   .valhala-snow {
@@ -100,6 +112,22 @@ export const WINTER_CSS = `
     from { transform: translate3d(calc(var(--valhala-sway) * -1), 0, 0); }
     to { transform: translate3d(var(--valhala-sway), 0, 0); }
   }
+
+  /* El suelo nevado: dos lomos pegados al borde inferior. No se mueve (la nieve acumulada no se
+     mueve) y por eso sobrevive a "reducir movimiento". */
+  .valhala-snow-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+  }
+  .valhala-snow-floor stop { stop-color: rgb(var(--valhala-floor-rgb)); }
+  .valhala-snow-floor-back .valhala-snow-floor-top { stop-opacity: var(--valhala-floor-back-top); }
+  .valhala-snow-floor-back .valhala-snow-floor-bottom { stop-opacity: var(--valhala-floor-back-bottom); }
+  .valhala-snow-floor-front .valhala-snow-floor-top { stop-opacity: var(--valhala-floor-front-top); }
+  .valhala-snow-floor-front .valhala-snow-floor-bottom { stop-opacity: var(--valhala-floor-front-bottom); }
 
   /* El muñeco: abajo a la derecha, despejando la barra de estado. */
   .valhala-snowman {

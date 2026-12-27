@@ -46,3 +46,26 @@ describe('CSS del adorno', () => {
     }
   })
 })
+
+describe('suelo de nieve', () => {
+  it('va pegado al borde inferior y no se mueve', () => {
+    expect(WINTER_CSS).toContain('.valhala-snow-floor')
+    // Sin animación propia: la nieve acumulada está quieta, y por eso sobrevive a
+    // "reducir movimiento" cuando los copos se apagan.
+    const bloque = WINTER_CSS.slice(WINTER_CSS.indexOf('.valhala-snow-floor {'))
+    expect(bloque.slice(0, bloque.indexOf('}'))).not.toMatch(/animation/)
+  })
+
+  it('toma el color del modo claro aparte del de los copos', () => {
+    // Si el suelo usara --valhala-snow-rgb, en modo claro saldría azul marino: una mancha de
+    // tinta al pie de la ventana, no nieve.
+    expect(WINTER_CSS).toContain('--valhala-floor-rgb')
+    expect(WINTER_CSS).toContain('stop-color: rgb(var(--valhala-floor-rgb))')
+  })
+
+  it('se aclara hacia arriba, para que el borde lea como nieve iluminada', () => {
+    for (const v of ['--valhala-floor-front-top', '--valhala-floor-front-bottom', '--valhala-floor-back-top', '--valhala-floor-back-bottom']) {
+      expect(WINTER_CSS).toContain(v)
+    }
+  })
+})

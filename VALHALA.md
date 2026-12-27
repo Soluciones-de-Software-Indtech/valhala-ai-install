@@ -233,6 +233,24 @@ año el componente devuelve `null` y no pinta nada.
 - Se monta desde `simplified-global-nav.tsx`, fuera del bloque del menú recogido, para que siga cayendo con el menú
   en íconos.
 
+### Suelo de nieve (27-dic-2026)
+
+Dos lomos de nieve acumulada al pie de la ventana (`SnowFloor` en `winter.tsx`), uno detrás del
+muñeco y otro delante, para que se le hunda la base en la nieve en vez de quedar flotando. Se
+estiran a lo ancho con `preserveAspectRatio="none"`, así que sirven igual en una ventana angosta
+que en pantalla completa.
+
+El relleno es un degradado vertical, claro arriba y casi transparente abajo: el borde superior lee
+como nieve iluminada y la masa se funde con el fondo. Las opacidades salen de cuatro variables CSS
+(`--valhala-floor-*`) ajustadas para que la barra de estado y la caja de escribir, que quedan
+debajo, sigan legibles.
+
+El color del suelo es una variable aparte de la de los copos: en modo claro los copos son azul
+marino (sobre fondo pálido se ven), pero un suelo de ese color sería una mancha de tinta, así que
+usa un azul pálido propio.
+
+El suelo no se anima, de modo que sobrevive a "reducir movimiento" cuando los copos se apagan.
+
 ## Pendiente de marca
 
 - Los enlaces de ayuda dentro de la app siguen yendo a la documentación de Hermes Agent: apuntarlos al sitio propio

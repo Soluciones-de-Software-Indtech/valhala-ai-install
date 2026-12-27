@@ -39,6 +39,49 @@ export function winterEnabled(now: Date = new Date()): boolean {
   return isWinterSeason(now)
 }
 
+/**
+ * El suelo: dos lomos de nieve acumulada al pie de la ventana. Se estira a lo ancho
+ * (preserveAspectRatio="none") para que sirva igual en una ventana angosta que en pantalla
+ * completa; las curvas se achatan un poco al estirarse, que es justo como se ve un nevado.
+ *
+ * El relleno es un degradado vertical, claro arriba y casi transparente abajo: así el borde
+ * superior brilla como nieve iluminada y la masa se funde con el fondo, en vez de verse como una
+ * franja gris pegada. Los colores salen del CSS (theme.ts) para que cambien con el modo claro.
+ */
+function SnowFloor({ layer }: { layer: 'back' | 'front' }) {
+  const gradientId = `valhala-snow-floor-grad-${layer}`
+
+  return (
+    <svg
+      aria-hidden
+      className={`valhala-snow-floor valhala-snow-floor-${layer}`}
+      preserveAspectRatio="none"
+      viewBox="0 0 1440 160"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+          <stop className="valhala-snow-floor-top" offset="0" />
+          <stop className="valhala-snow-floor-bottom" offset="1" />
+        </linearGradient>
+      </defs>
+      {layer === 'back' ? (
+        <path
+          d="M0 160 L0 96 C 130 72, 250 108, 390 88 C 530 68, 630 102, 780 82 C 930 62, 1050 96, 1190 80 C 1300 67, 1370 92, 1440 78 L1440 160 Z"
+          fill={`url(#${gradientId})`}
+        />
+      ) : (
+        /* El lomo de adelante sube en el extremo derecho a propósito: es donde está el muñeco, y
+           así se le hunde la base en la nieve en vez de quedar flotando encima. */
+        <path
+          d="M0 160 L0 128 C 150 112, 290 134, 450 124 C 610 114, 700 136, 870 128 C 1010 121, 1120 138, 1200 120 C 1270 100, 1330 94, 1440 93 L1440 160 Z"
+          fill={`url(#${gradientId})`}
+        />
+      )}
+    </svg>
+  )
+}
+
 function Snowman() {
   return (
     <svg className="valhala-snowman" viewBox="0 0 120 152" xmlns="http://www.w3.org/2000/svg">
@@ -118,7 +161,9 @@ export function ValhalaWinter() {
       <div className="valhala-snow valhala-snow-near">
         <div className="valhala-snow-drift" />
       </div>
+      <SnowFloor layer="back" />
       <Snowman />
+      <SnowFloor layer="front" />
     </div>,
     document.body
   )
