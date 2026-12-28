@@ -256,8 +256,9 @@ def provider_retry_after_seconds(error: Any) -> Optional[float]:
     (top level or nested under ``error``). None when absent, unparseable or zero: a zero or expired
     cooldown carries no usable wait, and treating it as one would hot-loop the provider.
 
-    A body-derived value from a Cloudflare origin error page is clamped to
-    ``CLOUDFLARE_ORIGIN_RETRY_CAP_S``; a genuine ``Retry-After`` header stays authoritative."""
+    On a Cloudflare origin error page both forms are clamped to ``CLOUDFLARE_ORIGIN_RETRY_CAP_S``:
+    Cloudflare wrote that whole response, so its header is the same canned constant as its body.
+    On any other response the header stays authoritative."""
     value = parse_retry_after_seconds(getattr(getattr(error, "response", None), "headers", None))
     if value is None:
         body = getattr(error, "body", None)
@@ -267,6 +268,6 @@ def provider_retry_after_seconds(error: Any) -> Optional[float]:
             if value is None and isinstance(nested, dict):
                 # A top-level retry_after can coexist with a nested error object.
                 value = parse_retry_after_seconds(body.get("retry_after"))
-            if value is not None and is_cloudflare_origin_error(error):
-                value = min(value, CLOUDFLARE_ORIGIN_RETRY_CAP_S)
+    if value is not None and is_cloudflare_origin_error(error):
+        value = min(value, CLOUDFLARE_ORIGIN_RETRY_CAP_S)
     return value if value is not None and value > 0 else None

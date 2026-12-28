@@ -57,11 +57,21 @@ def test_clamp_never_inflates_a_short_advisory():
     assert provider_retry_after_seconds(_Err(body=_cf_origin_body(5))) == 5.0
 
 
+def test_cloudflare_origin_header_is_clamped_like_the_body():
+    """Cloudflare authors the whole origin error page, so its ``Retry-After`` header is the same
+    canned constant as the body field and must not bring the 120 s stall back."""
+    err = _Err(body=_cf_origin_body(120), headers={"Retry-After": "120"})
+    assert provider_retry_after_seconds(err) == CLOUDFLARE_ORIGIN_RETRY_CAP_S
+
+
 def test_real_retry_after_header_is_still_authoritative():
-    """A genuine ``Retry-After`` header (real provider cooldown) must survive untouched, even when
-    the body happens to be a Cloudflare page — the header is what the upstream actually declared."""
-    err = _Err(body=_cf_origin_body(120), headers={"Retry-After": "300"})
-    assert provider_retry_after_seconds(err) == 300.0
+    """A ``Retry-After`` on a response the provider wrote is a real cooldown and survives untouched,
+    whether the body is provider JSON or a Cloudflare page not about the origin."""
+    provider_429 = _Err(body={"error": {"type": "rate_limit_error"}}, headers={"Retry-After": "300"})
+    assert provider_retry_after_seconds(provider_429) == 300.0
+    not_origin = _cf_origin_body(120)
+    not_origin["error_category"] = "provider"
+    assert provider_retry_after_seconds(_Err(body=not_origin, headers={"Retry-After": "300"})) == 300.0
 
 
 def test_non_cloudflare_body_retry_after_untouched():
