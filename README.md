@@ -10,35 +10,102 @@ cualquier proveedor de IA (Nous Portal, OpenAI, Anthropic, OpenRouter, Google, m
 
 *Valhala AI is Indtech's AI agent, built on the open-source Hermes Agent by Nous Research (MIT).*
 
-## Instalación — una línea
+## Instalación
 
-**macOS · Linux · WSL2**
+El repositorio de instalación es **público**: no hace falta cuenta ni permisos para clonarlo.
+
+```
+https://github.com/Soluciones-de-Software-Indtech/valhala-ai-install.git
+```
+
+En los tres sistemas hay dos caminos: **una línea** (descarga e instala sola, es la recomendada) o
+**clonar** el repositorio y correr el instalador desde adentro. El resultado es el mismo.
+
+---
+
+### macOS
+
+Requisitos: macOS 14 o superior, Apple Silicon o Intel, y las Herramientas de Línea de Comandos
+(`xcode-select --install`).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Soluciones-de-Software-Indtech/valhala-ai-install/main/scripts/install.sh | bash
 ```
 
-Con la app de escritorio: añade `-s -- --include-desktop` después de `bash`.
+Clonando:
 
-**Windows (PowerShell)**
+```bash
+git clone https://github.com/Soluciones-de-Software-Indtech/valhala-ai-install.git
+cd valhala-ai-install
+./scripts/install.sh
+```
+
+Con la app de escritorio, agrega `--include-desktop` al final del `install.sh` (o
+`-s -- --include-desktop` después de `bash` en la versión de una línea). La app **no está firmada
+con un Apple Developer ID**, así que la primera vez macOS la bloquea: hay que abrirla desde
+Ajustes del Sistema → Privacidad y seguridad → **Abrir de todas formas**.
+
+---
+
+### Linux
+
+Requisitos: una distribución con `glibc` reciente (Ubuntu 22.04 o superior, Debian 12, Fedora 38…),
+`git` y `curl`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soluciones-de-Software-Indtech/valhala-ai-install/main/scripts/install.sh | bash
+```
+
+Clonando:
+
+```bash
+git clone https://github.com/Soluciones-de-Software-Indtech/valhala-ai-install.git
+cd valhala-ai-install
+./scripts/install.sh
+```
+
+Mismo `--include-desktop` para la app de escritorio.
+
+---
+
+### Windows
+
+Requisitos: Windows 10 22H2 o superior, y **PowerShell abierto como usuario normal** (no hace falta
+administrador). Es instalación **nativa**: no necesita WSL.
 
 ```powershell
 iex (irm https://raw.githubusercontent.com/Soluciones-de-Software-Indtech/valhala-ai-install/main/scripts/install.ps1)
 ```
 
-Con la app de escritorio:
+Clonando:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Soluciones-de-Software-Indtech/valhala-ai-install/main/scripts/install.ps1))) -IncludeDesktop
+git clone https://github.com/Soluciones-de-Software-Indtech/valhala-ai-install.git
+cd valhala-ai-install
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-Luego, en una terminal nueva:
+Se instala en `%LOCALAPPDATA%\hermes`. Si PowerShell se niega a ejecutar el guion, es la directiva
+de ejecución: el `-ExecutionPolicy Bypass` de arriba es justamente para eso.
+
+> **Ojo con la app de escritorio en Windows.** Se empaqueta como **MSIX**, y Windows no instala un
+> MSIX sin firmar. Hoy Indtech todavía no tiene el certificado de firma ni la cuenta de Partner
+> Center, así que `-IncludeDesktop` compila el paquete pero el equipo lo va a rechazar al
+> instalarlo. **En Windows, por ahora, se usa el agente desde la terminal.**
+
+---
+
+### Después de instalar, en cualquiera de los tres
+
+Abre una terminal **nueva** (para que tome el PATH) y:
 
 ```bash
 valhala setup     # elegir proveedor de IA y modelo
 valhala           # conversar
-valhala desktop   # abrir la app de escritorio
+valhala desktop   # abrir la app de escritorio (macOS y Linux)
 ```
+
+Para actualizar más adelante: `valhala update`.
 
 ## Documentación
 
